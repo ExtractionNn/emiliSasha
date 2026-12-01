@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секретный доступ для Эмили ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #130b14;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 77, 148, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.14) 0%, transparent 45%);
+            color: #fdf2f8;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #1d1221;
+            border: 1px solid #3b2342;
+            padding: 34px 26px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 77, 148, 0.15);
+            text-align: center;
+            max-width: 420px;
+            width: 92%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: #2b1931;
+            color: #ff66a3;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 102, 163, 0.3);
+        }
+
+        .screen {
+            display: none;
+            animation: slideUp 0.35s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon {
+            font-size: 54px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 23px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #ff4d94, #ff758c);
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(255, 77, 148, 0.4);
+        }
+
+        .btn-pink:hover {
+            background: linear-gradient(135deg, #ff66a3, #ff8599);
+            transform: translateY(-2px);
+        }
+
+        .btn-dark {
+            background: #2b1d30;
+            color: #f1f5f9;
+            border: 1px solid #452e4d;
+        }
+
+        .btn-dark:hover {
+            background: #38253f;
+        }
+
+        .alert-box {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            background: rgba(255, 77, 148, 0.14);
+            border: 1px solid rgba(255, 77, 148, 0.45);
+            color: #ff85b3;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress-wrap {
+            width: 100%;
+            height: 14px;
+            background: #2b1931;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 12px;
+            border: 1px solid #452e4d;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4d94, #c084fc);
+            transition: width 0.2s;
+        }
+
+        .status-text {
+            font-family: monospace;
+            font-size: 13px;
+            color: #ff85b3;
+            min-height: 20px;
+            margin-bottom: 16px;
+        }
+
+        .quote-box {
+            background: #150d18;
+            border: 1px dashed #6b3b78;
+            padding: 16px;
+            border-radius: 14px;
+            color: #f9a8d4;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .falling-item {
+            position: fixed;
+            top: -10vh;
+            font-size: 24px;
+            animation: drop linear forwards;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes drop {
+            to {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- СТРАНИЦА 1: Фейсконтроль -->
+        <div class="screen active" id="page1">
+            <span class="step-badge">Этап 1 / 6 • Проверка</span>
+            <span class="icon">💌</span>
+            <h1>Стой! Ты точно Эмили?</h1>
+            <p>Вход строго по именному приглашению. Посторонним доступ закрыт.</p>
+            <div class="buttons">
+                <button class="btn-pink" onclick="nextPage(2)">Да, это я ✨</button>
+                <button class="btn-dark" onclick="kickOut()">Нет, я мимо проходила</button>
+            </div>
+            <div class="alert-box" id="kickMsg">
+                ⛔ Ошибка доступа! Эта страница создана только для самой прекрасной Эмили.
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 2: Вопрос про настроение -->
+        <div class="screen" id="page2">
+            <span class="step-badge">Этап 2 / 6 • Вайб</span>
+            <span class="icon">🍫</span>
+            <h1>Как насчёт вкусняшек и прогулки?</h1>
+            <p>Система анализирует твои желания. Отвечай честно.</p>
+            <div class="buttons">
+                <button class="btn-dark runaway" id="runBtn2">Я на диете 🥗</button>
+                <button class="btn-pink" onclick="nextPage(3)">Всегда готова! 😍</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 3: Сканер очарования -->
+        <div class="screen" id="page3">
+            <span class="step-badge">Этап 3 / 6 • Диагностика</span>
+            <span class="icon">✨</span>
+            <h1>Сканируем уровень очарования...</h1>
+            <p>Подожди пару секунд, проверяем твои суперспособности.</p>
+            <div class="progress-wrap">
+                <div class="progress-bar" id="pBar"></div>
+            </div>
+            <div class="status-text" id="scanStatus">Запуск сканера...</div>
+            <button class="btn-pink" id="scanNextBtn" style="display: none;" onclick="nextPage(4)">Вау, идем дальше →</button>
+        </div>
+
+        <!-- СТРАНИЦА 4: Свидание -->
+        <div class="screen" id="page4">
+            <span class="step-badge">Этап 4 / 6 • Планы</span>
+            <span class="icon">🌙🥂</span>
+            <h1>Идём на свидание в ближайшее время?</h1>
+            <p>Отговорки системой не принимаются, всё уже решено за тебя.</p>
+            <div class="buttons">
+                <button class="btn-pink" onclick="nextPage(5)">Конечно да 💖</button>
+                <button class="btn-dark runaway" id="runBtn4">Я подумаю 🤔</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 5: Главный вопрос -->
+        <div class="screen" id="page5">
+            <span class="step-badge">Этап 5 / 6 • Истина</span>
+            <span class="icon">👑</span>
+            <h1>Кто самая красивая девушка на свете?</h1>
+            <p>Только объективная правда, система не даст соврать.</p>
+            <div class="buttons">
+                <button class="btn-dark runaway" id="runBtn5a">Кто-то из кино</button>
+                <button class="btn-pink" onclick="finishClub()">Конечно же Эмили 👑</button>
+                <button class="btn-dark runaway" id="runBtn5b">Соседка сверху</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 6: Финал + Генератор фактов -->
+        <div class="screen" id="page6">
+            <span class="step-badge">Этап 6 / 6 • Любовь</span>
+            <span class="icon">💖👑</span>
+            <h1>Проверка пройдена на 1000%!</h1>
+            <p>Официальный статус: <b>самая любимая девочка</b>. Нажимай на кнопку и читай правду о себе:</p>
+            
+            <div class="quote-box" id="quoteBox">
+                Эмили — единственная, кто делает любой день в сто раз лучше просто своей улыбкой.
+            </div>
+
+            <div class="buttons">
+                <button class="btn-pink" onclick="newQuote()">Ещё факт про меня 💝</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            "Эмили — единственная, кто делает любой день в сто раз лучше просто своей улыбкой.",
+            "Твои глаза сияют ярче, чем все звёзды на ночном небе.",
+            "Рядом с тобой даже самый обычный вечер превращается в лучший момент жизни.",
+            "Уровень твоей милоты официально превышает все допустимые нормы.",
+            "Ты умеешь поднимать настроение одним своим сообщением.",
+            "Тот, кто скинул тебе эту ссылку, безумно счастлив, что ты у него есть.",
+            "Даже когда ты немного вредничаешь — ты всё равно самая лучшая."
+        ];
+
+        function nextPage(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.runaway').forEach(btn => {
+                btn.style.position = 'static';
+            });
+            document.getElementById('page' + num).classList.add('active');
+
+            if (num === 3) {
+                startScan();
+            }
+        }
+
+        function kickOut() {
+            document.getElementById('kickMsg').style.display = 'block';
+        }
+
+        function setupRunaway(id) {
+            const btn = document.getElementById(id);
+            function dodge() {
+                const maxX = window.innerWidth - btn.offsetWidth - 20;
+                const maxY = window.innerHeight - btn.offsetHeight - 20;
+                const x = Math.max(10, Math.floor(Math.random() * maxX));
+                const y = Math.max(10, Math.floor(Math.random() * maxY));
+
+                btn.style.position = 'fixed';
+                btn.style.left = x + 'px';
+                btn.style.top = y + 'px';
+            }
+            btn.addEventListener('mouseover', dodge);
+            btn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                dodge();
+            });
+        }
+
+        setupRunaway('runBtn2');
+        setupRunaway('runBtn4');
+        setupRunaway('runBtn5a');
+        setupRunaway('runBtn5b');
+
+        function startScan() {
+            const bar = document.getElementById('pBar');
+            const status = document.getElementById('scanStatus');
+            const nextBtn = document.getElementById('scanNextBtn');
+            let width = 0;
+
+            const messages = [
+                "Измеряем уровень красоты...",
+                "Проверяем совместимость сердец...",
+                "Внимание! Уровень милоты зашкаливает: 999%",
+                "Идеальна во всём! Доступ открыт 💖"
+            ];
+
+            const timer = setInterval(() => {
+                width += 4;
+                bar.style.width = width + '%';
+
+                if (width === 20) status.innerText = messages[0];
+                if (width === 52) status.innerText = messages[1];
+                if (width === 84) status.innerText = messages[2];
+
+                if (width >= 100) {
+                    clearInterval(timer);
+                    status.innerText = messages[3];
+                    nextBtn.style.display = 'inline-block';
+                }
+            }, 90);
+        }
+
+        function newQuote() {
+            const box = document.getElementById('quoteBox');
+            const random = quotes[Math.floor(Math.random() * quotes.length)];
+            box.innerText = random;
+        }
+
+        function finishClub() {
+            nextPage(6);
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('falling-item');
+                const icons = ['💖', '✨', '🌸', '👑', '💕'];
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4500);
+            }, 250);
+        }
+    </script>
+</body>
+</html>
